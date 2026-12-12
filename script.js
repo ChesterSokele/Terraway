@@ -39,9 +39,7 @@ const video = document.querySelector('.hero-video');
 // phones held upright get the tall cut; re-pick the file when the screen is rotated
 const phone = matchMedia('(max-width: 800px) and (orientation: portrait)');
 const play = () => video.play().catch(() => {});
-const setPoster = () => { video.poster = `media/hero${phone.matches ? '-mobile' : ''}-poster.jpg`; };
-setPoster();
-phone.addEventListener('change', () => { setPoster(); video.load(); play(); });
+phone.addEventListener('change', () => { video.load(); play(); });
 play();
 // some phones block autoplay in battery saver mode: start on the first touch instead
 document.addEventListener('touchstart', play, { once: true, passive: true });

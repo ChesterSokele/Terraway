@@ -47,7 +47,8 @@ nav a { text-decoration: none; font-weight: 700; padding: .65rem 0; }
 nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 .hero { position: relative; height: 100svh; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: #2b2a2c; color: #fff; font-family: var(--hero-font); }
-.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #6f6a66 url(media/hero-poster.webp) center / cover; }
+@media (max-width: 800px) and (orientation: portrait) { .hero-video { background-image: url(media/hero-mobile-poster.webp); } }
 /* soft shade behind the words, in place of a box */
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0a101ccc 0%, #0a101c80 38%, #0a101c00 70%), linear-gradient(0deg, #0a101cb3 0%, #0a101c00 55%); }
 .hero-copy { position: relative; z-index: 1; padding-bottom: clamp(3rem, 11svh, 7rem); }

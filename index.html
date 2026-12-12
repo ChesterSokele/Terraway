@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terraway Safaris &amp; Transfers | Airport Transfers and Tours in Namibia</title>
   <meta name="description" content="Airport transfers, city tours, town-to-town trips, private transportation, and lodge and accommodation arrangements. Message Terraway on WhatsApp: +264 81 555 9939.">
+  <link rel="preload" as="image" href="media/hero-mobile-poster.webp" media="(max-width: 800px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="media/hero-poster.webp" media="not all and (max-width: 800px), (orientation: landscape)" fetchpriority="high">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -35,8 +38,10 @@
 <main id="top">
 
   <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source media="(max-width: 800px) and (orientation: portrait)" src="media/hero-mobile-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
       <source media="(max-width: 800px) and (orientation: portrait)" src="media/hero-mobile.mp4" type="video/mp4">
+      <source src="media/hero-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
       <source src="media/hero.mp4" type="video/mp4">
     </video>
     <div class="wrap hero-copy">
