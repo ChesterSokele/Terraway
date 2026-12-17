@@ -1,5 +1,5 @@
 const WHATSAPP = '264815559939';
-const EMAIL = 'kemanyagerson03@gmail.com';
+const EMAIL = 'terrawaybookings@gmail.com';
 
 // menu
 const nav = document.getElementById('nav');
@@ -61,4 +61,33 @@ if (video) {
   play();
   // some phones block autoplay in battery saver mode: start on the first touch instead
   document.addEventListener('touchstart', play, { once: true, passive: true });
+}
+
+// cards fly into place as they scroll into view; skipped for visitors who ask for less motion
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cards = document.querySelectorAll('.cards > li, .why > li, .tour-list > li, .chips > li, .gallery > li, .cta-box');
+  const seen = new IntersectionObserver(entries => {
+    let order = 0;
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      seen.unobserve(target);
+      const delay = order++ * 90;
+      target.style.animationDelay = `${delay}ms`;
+      target.classList.add('fly-in');
+      target.classList.remove('fly-wait');
+      // hand the card back to its normal styles once it has landed
+      target.addEventListener('animationend', () => {
+        target.classList.remove('fly-in', 'fly-left', 'fly-right');
+        target.style.animationDelay = '';
+      }, { once: true });
+    });
+  }, { threshold: 0.12 });
+  cards.forEach(card => {
+    const siblings = [...card.parentElement.children];
+    const side = siblings.indexOf(card) % 3;
+    if (side === 0) card.classList.add('fly-left');
+    if (side === 2) card.classList.add('fly-right');
+    card.classList.add('fly-wait');
+    seen.observe(card);
+  });
 }

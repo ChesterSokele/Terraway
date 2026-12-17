@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#ded8ce"/>
+  <circle cx="560" cy="160" r="42" fill="#c8640f" opacity=".45"/>
+  <path d="M0 390 210 220l120 100 90-70 190 140 80-50 110 60v100H0z" fill="#b9ad9c"/>
+  <text x="400" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#4d463d">Photo coming soon</text>
+</svg>

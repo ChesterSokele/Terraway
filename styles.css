@@ -212,3 +212,15 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
 .gallery li { border-radius: 22px; overflow: hidden; box-shadow: var(--raised); aspect-ratio: 4 / 5; background: #d8d2c8; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 800px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+
+.cards li > .card-img { width: calc(100% + 2.4rem); margin: -.8rem -1.2rem 1.4rem; }
+.tour-list > li > .card-img { width: calc(100% + 2.4rem); margin: -.8rem -1.2rem 1.4rem; }
+.card-img { max-width: none; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 18px; display: block; }
+
+/* cards flying into position */
+main { overflow-x: clip; }
+.fly-wait { opacity: 0; }
+.fly-in { animation: fly-in .75s cubic-bezier(.2, .8, .25, 1) backwards; --fx: 0px; }
+.fly-in.fly-left { --fx: -90px; }
+.fly-in.fly-right { --fx: 90px; }
+@keyframes fly-in { from { opacity: 0; transform: translate(var(--fx), 70px) scale(.94); } }
